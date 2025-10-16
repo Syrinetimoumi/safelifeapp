@@ -1,0 +1,12 @@
+# Node & build
+node_modules/
+dist/
+.tmp/
+
+# Angular / Ionic caches
+.angular/
+ionicapp/blank/.angular/cache/
+
+# System files
+.DS_Store
+Thumbs.db
