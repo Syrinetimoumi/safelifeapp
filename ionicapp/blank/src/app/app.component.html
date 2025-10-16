@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Safe Life</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row class="ion-text-center">
+      <ion-col>
+        <h2>Welcome to Safe Life</h2>
+        <ion-segment [(ngModel)]="authMode">
+          <ion-segment-button value="signIn">Sign In</ion-segment-button>
+          <ion-segment-button value="signUp">Sign Up</ion-segment-button>
+        </ion-segment>
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12" size-md="8" offset-md="2">
+        <form *ngIf="authMode === 'signIn'" (ngSubmit)="signIn()">
+          <ion-item>
+            <ion-label position="floating">Email</ion-label>
+            <ion-input type="email" [(ngModel)]="signInEmail" name="signInEmail" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Password</ion-label>
+            <ion-input type="password" [(ngModel)]="signInPassword" name="signInPassword" required></ion-input>
+          </ion-item>
+          <ion-button expand="full" type="submit">Sign In</ion-button>
+        </form>
+
+        <form *ngIf="authMode === 'signUp'" (ngSubmit)="signUp()">
+          <ion-item>
+            <ion-label position="floating">Name</ion-label>
+            <ion-input type="text" [(ngModel)]="signUpName" name="signUpName" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Email</ion-label>
+            <ion-input type="email" [(ngModel)]="signUpEmail" name="signUpEmail" required></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label position="floating">Password</ion-label>
+            <ion-input type="password" [(ngModel)]="signUpPassword" name="signUpPassword" required></ion-input>
+          </ion-item>
+          <ion-button expand="full" type="submit">Sign Up</ion-button>
+        </form>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
